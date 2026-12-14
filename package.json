@@ -1,0 +1,23 @@
+{
+  "dependencies": {
+    "@fontsource-variable/vazirmatn": "^5.3.1",
+    "lucide-react": "^1.91.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "vite": "^7.3.8"
+  },
+  "type": "module",
+  "name": "fam-holding",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build --base=./ && node scripts/pages.mjs",
+    "preview": "vite preview --host 127.0.0.1 --port 3000 --strictPort",
+    "test": "node tests/catalog.mjs",
+    "prebuild": "npm test",
+    "postbuild": "node tests/seo.mjs"
+  },
+  "private": true,
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}
