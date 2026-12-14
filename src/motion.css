@@ -1,0 +1,296 @@
+:root {
+  --silk:cubic-bezier(.2,.72,.24,1);
+  --glide:cubic-bezier(.45,0,.15,1);
+  --spring:cubic-bezier(.2,.95,.32,1.43);
+}
+
+/* Each layer has the same optical frame as the original banner. */
+.scene{position:absolute;inset:0;pointer-events:none;z-index:-1;overflow:hidden}
+.scene .heroArt{
+  aspect-ratio:1962/802;
+  width:102.27%;
+  height:auto;
+  right:auto;
+  bottom:auto;
+  filter:none;
+  opacity:0;
+  animation:none;
+  transition:opacity .86s cubic-bezier(.39,0,.24,1);
+}
+.scene .heroArt.lit{opacity:1;z-index:0}
+.lens,.lens img,.lightPainting,.showroomLight{position:absolute;inset:0;width:100%;height:100%}
+.lens{transform-origin:32% 57%}
+.lens img{filter:saturate(.89)}
+.lightPainting{mix-blend-mode:screen;pointer-events:none}
+.lightPainting path{stroke-linecap:round;stroke:#fff4d8;opacity:0}
+.lightPainting .trail{stroke-width:1.1;stroke-dasharray:11 105;filter:drop-shadow(0 0 3px #ffae42)}
+.lightPainting .beam{stroke-width:1.9;stroke-dasharray:60 120;filter:drop-shadow(0 0 3px #fff)}
+.lightPainting .lamps{opacity:0}
+.heroText{animation:none}
+.heroText h1 span{background-image:linear-gradient(110deg,#c59a5b 6%,#f4d9a3 29%,#d1a569 46%,#ffedc8 52%,#fff5dd 54%,#edcb90 59%,#c59a5b 72%,#f4d9a3 90%,#d1a569);background-size:230% 100%}
+.hero .progress button{position:relative}
+.hero .timer{position:absolute;top:calc(50% - 1px);width:100%;height:2px;left:0;background:#ffe5af;box-shadow:0 0 6px #ebaa4d80;transform-origin:left}
+.hero .progress .current:has(.timer)::before{background:#e8c28360}
+.controls .playPause{width:34px;height:34px;border-color:transparent;color:var(--gold);background:transparent}
+header:after{content:'';position:absolute;bottom:-1px;left:0;right:0;height:2px;background:var(--gradient);transform-origin:right;transform:scaleX(var(--reading,0));pointer-events:none}
+@media(min-width:1840px){
+  .scene .heroArt{width:1884px;left:calc(30% - 565px)}
+}
+@media(max-width:1150px){.scene .heroArt{width:100%}}
+@media(min-width:1051px) and (max-width:1150px){.scene .heroArt{width:98%}}
+@media(min-width:936px) and (max-width:1050px){.scene .heroArt{width:95%}}
+@media(max-width:935px){.scene .heroArt{width:91%}}
+@media(max-width:730px){
+ .scene .heroArt{width:152%;bottom:36px;top:auto}
+ .controls .playPause{width:32px;height:32px}
+ .hero .progress{gap:9px}
+}
+@media(max-width:360px){.hero .controls{gap:6px}.hero .progress button{width:22px}}
+
+@media(prefers-reduced-motion:no-preference){
+ .scene{animation:ignite 1.15s var(--silk) both}
+ .scene .lens{animation:approach 12s ease-in-out infinite alternate both paused}
+ .scene .lit .lens{animation-play-state:running;will-change:transform,translate,scale}
+ .lit .trail{animation:trace 5s var(--delay) ease-in-out infinite}
+ .lit .beam{animation:beam 5s var(--delay) ease-in-out infinite}
+ .lit .lamps{animation:headlights 5s ease-in-out infinite}
+ .heroText>*{animation:arrive .78s var(--silk) backwards}
+ .heroText .kicker{animation-name:arrive}
+ .heroText .kicker:before,.heroText .kicker:after{transform-origin:right;animation:draw .8s .2s var(--silk) backwards}
+ .heroText h1{animation:headline .95s .07s var(--silk) backwards}
+ .heroText h1 span{animation:gild 8s 1s ease-in-out alternate infinite}
+ .heroText p,.heroText .modelStack{animation-delay:.21s}
+ .heroCaption{animation-delay:.29s}
+ .heroText .buttons{animation-delay:.38s}
+ .heroFoot{animation:arrive .75s .42s var(--silk) backwards}
+ .hero .timer{animation:draw 10s linear both}
+ .hero[data-paused="true"] .scene .lit :is(.lampPower,.railTrace),
+ .hero[data-paused="true"] .scene .lit .lens,
+ .hero[data-paused="true"] :is(.timer,.lens,.trail,.beam,.lamps,h1 span),
+ .heroText:focus-within~.heroFoot .timer{animation-play-state:paused}
+ @media(hover:hover) and (pointer:fine){.heroText:hover~.heroFoot .timer{animation-play-state:paused}}
+ .progress b{animation:count .4s var(--silk)}
+ .controls>button,.button,.headerPhone,.footerBottom button,.save,.expand{
+   transition:color .25s,background .25s,border-color .25s,box-shadow .3s,translate .32s var(--silk),scale .35s var(--spring);
+ }
+ .button svg,.sectionTitle svg,.cardFoot svg,.controls svg,.footerBottom svg,.footerLinks a,.saved svg{
+   transition:translate .32s var(--silk),transform .3s var(--silk),color .25s;
+ }
+ .controls>button:active,.button:active,.headerPhone:active,.save:active,.expand:active,.hamburger:active{scale:.93}
+ .save[aria-pressed=true] svg,.saved em{animation:pop .46s var(--spring)}
+ .save[aria-pressed=true]:after{content:'';position:absolute;inset:1px;border-radius:50%;border:1px solid var(--gold);animation:ring .57s ease-out both}
+ .sectionTitle :is(h2,h1.pageHeading):before{transform-origin:center}
+ article{transition:translate .45s var(--silk),box-shadow .4s,border-color .32s}
+ .cover img{transition:scale .78s var(--silk)}
+ .thumbs button{transition:opacity .25s,border-color .25s}
+ .gallery>.cover img,.lightbox img{animation:fade .42s var(--silk)}
+ .shade,dialog[open]::backdrop{animation:veil .26s ease-out}
+ dialog[open]{animation:enlarge .45s var(--silk)}
+ .review,.request form:not([hidden]),.share input,.contact [role=status]:not(:empty),.hint.solo{animation:arrive .38s var(--silk)}
+ .request input,.request textarea,.filters label{transition:box-shadow .25s,border-color .25s}
+ .request input:focus,.request textarea:focus,.filters label:focus-within{
+   border-color:#ddbb79ab;box-shadow:0 0 0 3px #deb96812;
+ }
+ details[open] p,details[open] .textLink{animation:arrive .35s var(--silk)}
+ @supports (interpolate-size:allow-keywords){
+   .faq details{interpolate-size:allow-keywords}
+   .faq details::details-content{block-size:0;overflow:clip;transition:block-size .38s var(--silk),content-visibility .38s allow-discrete}
+   .faq details[open]::details-content{block-size:auto}
+ }
+ main:not([data-page="home"]) .back,main:not([data-page="home"]) .hint,.gallery .editNote,.share,.fullJourney{animation:arrive .45s var(--silk)}
+ ::view-transition-group(vehicle){animation-duration:.58s;animation-timing-function:var(--silk);border-radius:14px;overflow:clip}
+ ::view-transition-old(root){animation:veil .23s reverse both}
+ ::view-transition-new(root){animation:veil .36s .08s both}
+ ::view-transition-old(vehicle),::view-transition-new(vehicle){height:100%;object-fit:cover}
+ @media(min-width:936px){
+   nav a:after,nav a:hover:after,nav a[aria-current]:after{
+     content:'';position:absolute;bottom:2px;width:22px;right:50%;height:2px;border-radius:2px;background:var(--gold);transform:translateX(50%) scaleX(0);transition:transform .35s var(--silk);
+   }
+   nav a:is(:hover,[aria-current],:focus-visible):after{transform:translateX(50%) scaleX(1)}
+ }
+ @media(max-width:935px){
+   nav.open{animation:unfold .36s var(--silk)}
+   nav.open a{animation:arrive .35s var(--silk) backwards}
+   nav.open a:nth-child(2){animation-delay:40ms}
+   nav.open a:nth-child(3){animation-delay:80ms}
+   nav.open a:nth-child(4){animation-delay:120ms}
+   nav.open a:nth-child(5){animation-delay:160ms}
+   nav.open a:nth-child(6){animation-delay:200ms}
+   .hamburger svg{animation:turn .33s var(--silk)}
+ }
+ @media(hover:hover) and (pointer:fine){
+   article:after{content:'';pointer-events:none;position:absolute;inset:0;opacity:0;transition:opacity .45s;background:radial-gradient(230px circle at var(--mx,50%) var(--my,50%),#ffdfa51f,transparent);mix-blend-mode:screen}
+   article:hover:after{opacity:1}
+   article:hover{translate:0 -6px;box-shadow:0 22px 40px #0007,0 1px 14px #c5974312}
+   .carLink:hover img{scale:1.065}
+   .carLink:hover .cardFoot svg,.sectionTitle a:hover svg,.button.gold:hover svg:last-child:not(:only-child){translate:-5px 0}
+   .controls>button:first-child:hover svg,.footerLinks a:not(.logo):hover{translate:-3px 0}
+   .controls>button:nth-child(2):hover svg{translate:3px 0}
+   .footerBottom button:hover svg,.saved:hover svg{translate:0 -3px}
+   .headerPhone:hover svg{animation:phone .55s ease}
+   .button:hover,.headerPhone:hover{translate:0 -2px}
+   .headerPhone:hover,.outline:hover{box-shadow:0 4px 18px #e6ba6614}
+   .save:hover,.expand:hover{scale:1.05;border-color:var(--gold)}
+   .marque:hover{transform:translateY(-2px)}
+   .editorial img{transition:translate .65s var(--silk),filter .65s}
+   .editorial:hover img:first-child{translate:0 -5px;filter:saturate(1)}
+   .editorial:hover img+img{translate:0 6px;filter:saturate(1)}
+ }
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation:none!important;transition:none!important}
+ .carLink:hover img{scale:1}
+ .marque:hover img,.textLink:hover svg{transform:none}
+}
+@keyframes ignite{from{opacity:.42}to{opacity:1}}
+@keyframes approach{from{scale:1.018}to{scale:1.092}}
+@keyframes trace{
+ 0%{stroke-dashoffset:11;opacity:0}
+ 12%{opacity:.92}
+ 47%{stroke-dashoffset:-100;opacity:0}
+ 100%{stroke-dashoffset:-100;opacity:0}
+}
+@keyframes beam{
+ 0%{stroke-dashoffset:60;opacity:0}
+ 6%{opacity:.95}
+ 18%,100%{stroke-dashoffset:-100;opacity:0}
+}
+@keyframes headlights{0%,52%,90%,100%{opacity:0}63%{opacity:.88}69%{opacity:.58}}
+@keyframes arrive{from{opacity:0;translate:0 17px}to{opacity:1;translate:0 0}}
+
+@keyframes headline{from{opacity:0;clip-path:inset(0 0 92% 0);translate:0 20px}to{opacity:1;clip-path:inset(-10%);translate:0 0}}
+@keyframes gild{0%,18%{background-position:0 50%}52%,100%{background-position:100% 50%}}
+@keyframes draw{from{scale:0 1}to{scale:1 1}}
+@keyframes count{from{opacity:0;translate:0 6px}}
+@keyframes pop{0%{scale:.68;rotate:-12deg}60%{scale:1.18}100%{scale:1;rotate:0deg}}
+@keyframes ring{from{scale:.85;opacity:.9}to{scale:1.55;opacity:0}}
+@keyframes veil{from{opacity:0}to{opacity:1}}
+@keyframes enlarge{from{opacity:0;scale:.94;translate:0 14px}to{opacity:1;scale:1;translate:0 0}}
+@keyframes unfold{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
+@keyframes turn{from{rotate:45deg;opacity:.25}}
+@keyframes phone{20%,60%{rotate:-13deg}40%,80%{rotate:9deg}}
+
+.collectionHero .scene .heroArt {
+  aspect-ratio:16/9;
+  width:min(80%,1540px); left:calc(30% - min(40%,770px));
+  top:50%; transform:translateY(-50%); bottom:auto;
+  mask-image:linear-gradient(to right,#000 66%,transparent 98%);
+}
+.collectionHero .lens{transform-origin:50% 54%}
+.collectionHero .heroText h1{font-size:clamp(52px,6.1vw,104px)}
+.collectionHero .heroText p{font-size:clamp(20px,1.9vw,34px);font-weight:650;line-height:1.55}
+.heroYear{color:var(--gold);font-size:.77em;font-weight:450;display:inline-block;margin-inline-start:.85em;border-inline-start:1px solid #dcb78463;padding-inline-start:.85em;line-height:1.15}
+.collectionHero .heroCaption{margin-top:8px}
+.marque.kia img{width:clamp(53px,4.6vw,78px)}
+.marque.kia span{display:none}
+.details .specNote{font-size:14px;color:#c3b9ab}
+@media(min-width:731px) and (max-width:980px){
+  .collectionHero .scene .heroArt{width:94%;left:-18%}
+  .collectionHero .heroText h1{font-size:6.25vw}
+}
+@media(max-width:730px){
+ .collectionHero .scene .heroArt{width:143%;left:-21.5%;bottom:3px;top:auto;transform:none;mask-image:linear-gradient(transparent 6%,black 32%,black 79%,transparent 98%)}
+ .collectionHero .heroText h1{font-size:clamp(42px,11vw,66px);margin-top:8px}
+ .collectionHero .heroText .heroCaption{display:block;font-size:clamp(11px,3vw,15px);margin-top:4px}
+ .collectionHero .heroText p{font-size:clamp(18px,4.5vw,25px)}
+ .collectionHero .heroInner{height:calc(326px + 60vw);padding-top:27px}
+ .marque.kia img{width:42px;object-fit:cover}
+ .marque.kia span{display:inline}
+}
+@media(max-width:460px){
+ .marque span,.marque.mercedes span,.marque.kia span{display:none}
+ .brandList{height:64px}
+}
+.heroYear{direction:rtl;margin-right:.85em;margin-left:0;padding:0 .85em 0 0;border:none;border-right:1px solid #dcb78463}
+.catalogHelp{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;grid-column:span 2;overflow:hidden;padding:clamp(26px,4vw,85px);border:1px solid #dcb7843d;border-radius:15px;background:linear-gradient(to left,#0d0b09 7%,#0d0b09d9 47%,#08070655),url('/assets/interior.webp') left center / cover}
+.catalogHelp h3{margin:19px 0 8px;font-size:clamp(21px,2.1vw,36px)}
+.catalogHelp p{max-width:390px;color:#dfdbd4;line-height:2;font-size:15px}
+.catalogHelp .buttons{margin-top:24px;flex-wrap:wrap}
+.catalogHelp .button{min-height:44px;font-size:14px;padding-inline:16px}
+@media(min-width:936px){.catalogHelp:nth-child(3n){grid-column:auto}.catalogHelp:nth-child(3n+1){grid-column:span 3}}
+@media(max-width:935px){.catalogHelp{grid-column:auto}.catalogHelp:nth-child(odd){grid-column:span 2}}
+@media(max-width:730px){.cards .catalogHelp{grid-column:auto;padding:26px 19px}.catalogHelp .button{padding-inline:10px;font-size:13px}}
+.kicker .management{font:500 clamp(15px,1.2vw,21px)/1.7 "Vazirmatn Variable",sans-serif;letter-spacing:0;color:#e7c58d}
+.footerManager{font-weight:500;margin-top:12px;color:#e7c58d;font-size:16px}
+@media(max-width:730px){.hero .kicker .management{font-size:15px}}
+
+/* The showroom lights share the camera transform and the crop of their photo. */
+.collectionHero{background:radial-gradient(ellipse at 77% 42%,#1d150d 0%,#0b0907 29%,#050504 59%)}
+.collectionHero .scene{background:radial-gradient(ellipse at 30% 54%,#55300f42,transparent 58%)}
+.showroomLight{mix-blend-mode:screen;pointer-events:none}
+.lampPower{opacity:.83}
+.railTrace{stroke-dasharray:13 87;opacity:0}
+.collectionHero .heroText h1 span{filter:drop-shadow(0 3px 21px #e6ad572e)}
+.collectionHero .button.gold{box-shadow:0 6px 25px #d5983c20,inset 0 1px #fff3d4a3}
+.collectionHero .modelStack{display:grid}
+.modelStack .modelCopy{grid-area:1/1}
+.modelCopy[aria-hidden=true]{opacity:0;visibility:hidden;pointer-events:none}
+.heroText .modelCopy p{max-width:none;margin:0}
+@media(max-width:730px){
+ .collectionHero{background:radial-gradient(ellipse at 50% 27%,#1d150c 0%,#090807 41%,#040403 80%)}
+ .collectionHero .scene{background:radial-gradient(ellipse at 50% 70%,#65421c3d,transparent 54%)}
+}
+@media(prefers-reduced-motion:no-preference){
+ html{scroll-padding-top:96px}
+ header{transition:box-shadow .45s,background-color .45s,border-color .45s}
+ header.scrolled{background-color:#090908ed;border-color:#e4c18535;box-shadow:0 12px 35px #0005}
+ .collectionHero .scene .lens{
+   transform:translate3d(var(--lookX,0px),var(--lookY,0px),0);
+   translate:0 var(--drift,0px);
+   transition:transform .86s cubic-bezier(.18,.69,.19,1);
+ }
+ .collectionHero .scene:after{content:'';position:absolute;inset:0;z-index:1;background:#060605;opacity:var(--shade,0)}
+ .heroText{translate:0 var(--rise,0px)}
+ .scene .lit .lampPower{animation:ignition 9s ease-in-out both}
+ .scene .lit .railTrace{animation:ceilingSweep 9s .05s var(--glide) both}
+ .modelCopy[aria-hidden=true]{
+   translate:0 -10px;
+   transition:opacity .24s ease,translate .38s var(--silk),visibility 0s .26s;
+ }
+ .modelCopy[aria-hidden=false]{animation:modelSettle .66s .18s var(--silk) backwards}
+ .modelCopy[aria-hidden=false] .heroCaption{animation:modelSettle .7s .25s var(--silk) backwards}
+ .hero .progress button::before{transition:background .3s ease}
+ .hero .timer{box-shadow:0 0 8px #f4ba639e}
+ .hero .timer:after{content:'';position:absolute;right:-2px;top:-1px;width:4px;height:4px;border-radius:50%;background:#fff5d5;box-shadow:0 0 7px #fbc878}
+ .controls>button:hover{box-shadow:0 0 15px #e3b46b19}
+ .sectionTitle :is(h2,h1.pageHeading):before{box-shadow:0 0 12px #edba6629}
+ @supports (animation-timeline:view()){
+   .editorial img,.journey>.wrap{
+     animation:depthShift linear both;
+     animation-timeline:view();
+     animation-range:entry 0% exit 100%;
+   }
+   .editorial img+img{animation-direction:reverse;--depth:13px}
+   .journey>.wrap{--depth:16px}
+   .sectionTitle :is(h2,h1.pageHeading):before{
+      animation:growMark linear both;
+      animation-timeline:view();
+      animation-range:entry 0% cover 22%;
+   }
+ }
+}
+@keyframes growMark{from{scale:1 .1;opacity:.3}to{scale:1 1;opacity:1}}
+@keyframes depthShift{
+  from{transform:translateY(var(--depth,21px))}
+  to{transform:translateY(calc(-1 * var(--depth,21px)))}
+}
+@keyframes modelSettle{from{opacity:0;translate:0 12px}to{opacity:1;translate:0 0}}
+@keyframes ignition{
+  0%{opacity:.34}
+  13%{opacity:1}
+  24%{opacity:.79}
+  57%{opacity:.91}
+  100%{opacity:.83}
+}
+@keyframes ceilingSweep{
+  0%{stroke-dashoffset:13;opacity:0}
+  9%{opacity:.9}
+  39%{stroke-dashoffset:-87;opacity:0}
+  100%{stroke-dashoffset:-87;opacity:0}
+}
+
+.resultsBar{display:flex;align-items:center;justify-content:space-between;margin:16px 0 22px;gap:12px;flex-wrap:wrap;font-size:14px;color:#c5bdb0}
+.resultsBar a{display:inline-flex;align-items:center;gap:8px;color:var(--gold)}
+:focus-visible{outline:2px solid #e8c68a;outline-offset:4px}
+.carLink:focus-visible{outline-offset:-3px}
+@media(max-width:935px){body:has(nav.open){overflow:hidden}nav.open{max-height:calc(100dvh - 85px);overflow-y:auto;overscroll-behavior:contain}}

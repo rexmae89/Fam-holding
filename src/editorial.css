@@ -1,0 +1,204 @@
+:root{--accent:#e6c286;--goldink:linear-gradient(112deg,#bb904e,#f9dfae 65%,#ddaf6e)}
+header{background:#080808f5;backdrop-filter:blur(16px);border-color:#e4c18529}
+nav{margin-right:2.4vw;gap:clamp(20px,2.4vw,48px)}
+nav a{font-weight:480}
+nav a:hover:after{content:'';position:absolute;bottom:2px;right:50%;width:18px;height:2px;transform:translateX(50%);background:var(--gold)}
+.logo img{filter:contrast(1.19) brightness(1.14)}
+.hero{border-color:#e4c18536}
+.heroArt{filter:saturate(.89)}
+.hero:after{background:linear-gradient(0deg,#060606f2,transparent 23%,transparent 85%,#0004),linear-gradient(90deg,transparent 54%,#05050542 65%,#070707b8)}
+.hero h1{margin-top:17px}
+.heroCaption{font-size:clamp(14px,1.08vw,18px);line-height:2;color:#b5b3b0;margin-top:3px}
+.hero .buttons{margin-top:clamp(22px,2vw,40px)}
+.hero .gold,.story .gold,.request .gold{position:relative;overflow:hidden}
+.hero .gold:before,.story .gold:before,.request .gold:before{content:'';position:absolute;inset:-10% -30%;background:linear-gradient(115deg,transparent 40%,#fff7,transparent 60%);transform:translateX(-80%);pointer-events:none}
+.gold:hover:before{transition:transform .65s;transform:translateX(80%)!important}
+.hero .outline svg{color:var(--gold)}
+.brandStrip{background:linear-gradient(180deg,#121212,#0f0f0f);border-bottom:1px solid #e4c18524}
+.brandList{display:flex;align-items:center;height:clamp(90px,7.3vw,125px);justify-content:space-evenly}
+.marque{flex:1;display:flex;align-items:center;justify-content:center;gap:15px;position:relative;color:#d4d2cc;opacity:.85;transition:opacity .25s,transform .25s}
+.marque+.marque:before{content:'';position:absolute;right:0;height:30px;width:1px;background:#ffffff1a}
+.marque:hover{opacity:1;color:#f4d197}
+.marque img{width:clamp(33px,2.7vw,50px);height:auto;filter:invert(.88);transition:.3s}
+.marque:hover img{filter:invert(78%) sepia(43%) saturate(427%) hue-rotate(357deg);transform:translateY(-3px)}
+.marque span{font:500 clamp(13px,1.25vw,23px)/1 Arial;letter-spacing:2px}
+.mercedes span{font:normal clamp(17px,1.55vw,28px)/1 Georgia,serif;letter-spacing:-.4px}
+.maserati span{font:normal clamp(14px,1.27vw,24px)/1 Georgia,serif;letter-spacing:3.4px}
+.porsche span{font-size:clamp(12px,1.08vw,22px);font-weight:600;letter-spacing:.24em;transform:scaleX(1.1);margin-left:5px}
+.hyundai span{font-weight:700;letter-spacing:.05em}
+.hyundai img{width:clamp(43px,3.8vw,68px)}
+.specLine{justify-content:flex-start!important;flex-wrap:wrap;margin-top:10px;gap:12px;color:#bbb9b6;font-size:13px}
+.specLine span+span{display:flex;align-items:center;gap:12px}
+.specLine span+span:before{content:'';width:3px;height:3px;background:#b59762;border-radius:50%}
+.cardInfo{background:linear-gradient(135deg,#191919,#111112)}
+.cardInfo small{font-weight:550;color:var(--gold)}
+article{border-color:#e4c18524}
+.about{gap:7%}
+.story :is(h2,h1.pageHeading),.journey :is(h2,h1.pageHeading),.guide :is(h2,h1.pageHeading),.faq :is(h2,h1.pageHeading){margin:18px 0;font-size:clamp(30px,3.15vw,56px);font-weight:820}
+.story :is(h2,h1.pageHeading) span,.journey :is(h2,h1.pageHeading) span,.guide :is(h2,h1.pageHeading) span{background:var(--goldink);background-clip:text;color:transparent}
+.story p,.journey p,.guideCopy p,.steps p{color:#c4c0ba;line-height:2.2;font-size:clamp(15px,1.14vw,19px)}
+.editorial{position:relative;aspect-ratio:1.26;isolation:isolate}
+.editorial img{object-fit:cover;position:absolute;border-radius:12px;box-shadow:0 12px 30px #0006;filter:saturate(.8);border:1px solid #e4c18547}
+.editorial img:first-child{width:57%;height:90%;right:0;top:0;object-position:50% 34%}
+.editorial img+img{width:49%;height:75%;left:0;bottom:0;outline:6px solid var(--bg)}
+.editorial:before{content:'';position:absolute;inset:10% 12% 2.5% 10%;border:1px solid #d5af6c73;border-radius:11px;z-index:-1}
+.editorial span{position:absolute;top:3%;left:1%;width:37%;font:10px/1.5 Arial;letter-spacing:2.2px;color:var(--gold);display:flex;align-items:center;gap:10px;white-space:nowrap}
+.editorial i{height:1px;flex:1;background:#e4c18577}
+.compact{padding-block:clamp(60px,6.6vw,120px)}
+.journey{padding:clamp(74px,7.6vw,150px) 0;background:linear-gradient(to left,#05050590,transparent 72%),url('/assets/dubai.webp') left center / cover no-repeat;border-block:1px solid #e4c18533}
+.journey p{max-width:min(42%,550px)}
+.journey :is(h2,h1.pageHeading){font-size:clamp(39px,4vw,76px)}
+.textLink,.editLinks a,.editLinks button,.directLine,.catalogCTA,.compareHead,.share button,.comparison thead a{display:inline-flex;align-items:center;gap:11px}
+.textLink{color:var(--gold);margin-top:22px;font-size:16px;font-weight:550}
+.textLink:hover{color:#fbeac6}
+.textLink svg{transition:transform .2s}
+.textLink:hover svg{transform:translateX(-4px)}
+.steps,.faq,.compactGuide{padding-block:clamp(60px,6vw,110px)}
+.steps>div{display:grid;grid-template-columns:repeat(3,1fr);gap:4%;margin-top:36px}
+.steps svg{color:var(--gold)}
+.steps h3{margin:18px 0 8px}
+.steps p{font-size:15px}
+.faq,.guide{display:grid;grid-template-columns:35% 58%;justify-content:space-between}
+details{border-bottom:1px solid var(--line);padding:20px 0}
+details:first-child{padding-top:0}
+summary{display:flex;align-items:center;justify-content:space-between;gap:16px;font-size:17px;cursor:pointer}
+summary::-webkit-details-marker{display:none}
+summary svg{color:var(--gold);transition:transform .3s}
+details[open] svg:first-child{transform:rotate(45deg)}
+details[open] .textLink svg{transform:none}
+details[open] summary{color:var(--gold)}
+details p{font-size:15px;margin-top:16px}
+details a.textLink{font-size:14px;margin-top:12px}
+.guide{grid-template-columns:44% 48%;align-items:center;position:relative;isolation:isolate;border-top:1px solid var(--line)}
+.guide:before{content:'';position:absolute;inset:0;background:radial-gradient(closest-side at 68% 50%,#b7802611,transparent);z-index:-1}
+.guideCopy{max-width:510px}
+.directLine{margin-top:28px;flex-wrap:wrap;color:var(--gold)}
+.directLine bdi{direction:ltr;letter-spacing:1.1px;border-right:1px solid #e4c1854d;padding-right:14px}
+.request{padding:clamp(22px,2.6vw,42px);border:1px solid #e4c18542;border-radius:18px;background:linear-gradient(145deg,#211f1a,#121212 50%)}
+.request label{font-size:14px;color:#dad7d3;display:block;margin:16px 0}
+.request input,.request textarea,.share input{display:block;color:white;background:#0a0a0bc9;padding:12px 15px;border-radius:8px;font:inherit;width:100%;margin-top:7px;border:1px solid #ffffff24;resize:vertical}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.formgrid label{margin:0}
+.request .gold{width:100%;margin-top:5px}
+.request .buttons{margin-top:14px}
+.request .buttons .gold{margin-top:0;width:auto}
+.editLinks{display:flex;justify-content:space-between;margin-top:18px;gap:12px;color:var(--gold);font-size:14px}
+.review p{font-size:14px;margin:12px 0}
+.review textarea{line-height:1.9}
+.footerLinks{display:grid;grid-template-columns:1.45fr 1fr 1fr 1.24fr;padding:48px 0;gap:28px}
+.footerLinks h3{font-size:16px;color:#f0d7ae;margin-bottom:16px;font-weight:570}
+.footerLinks>div{display:flex;align-items:flex-start;flex-direction:column}
+.footerLinks a:not(.logo),.footerLinks p{display:flex;align-items:center;gap:9px;font-size:14px;line-height:1.8;margin-bottom:9px}
+.footerLinks p{max-width:240px;color:var(--muted);margin:14px 0}
+.footerLinks svg,.footerBottom button{color:var(--gold)}
+.footerBottom button{height:38px;width:38px;border:1px solid #e4c18550;border-radius:50%}
+.footerBottom span:last-child{letter-spacing:2px;font:11px Arial;letter-spacing:2px}
+.catalogCTA{display:flex;justify-content:center;gap:20px;padding-top:36px;border-top:1px solid var(--line);margin-top:42px}
+.catalogCTA .textLink{margin:0}
+.share button{color:var(--muted);font-size:14px;margin:17px 0}
+.compareHead{color:var(--gold);margin-bottom:20px}
+.tableWrap{overflow:auto;border-radius:10px;border:1px solid var(--line)}
+.comparison table{border-collapse:collapse;width:100%;text-align:right;background:#101010}
+.comparison td,.comparison th{min-width:155px;padding:15px;font-size:14px;font-weight:450;border-bottom:1px solid var(--line)}
+.comparison th{background:#181818;color:var(--gold)}
+.comparison tr th:first-child{position:sticky;right:0;min-width:104px;color:var(--muted)}
+.comparison p{margin:12px 0 36px;font-size:14px}
+.solo{margin-bottom:28px}
+@media(max-width:1150px){
+ nav{margin-right:0;gap:18px}
+ nav a{font-size:14px}
+ .tools{gap:14px}
+ .footerLinks{grid-template-columns:1.1fr .95fr .8fr 1.2fr}
+ .marque{gap:11px}
+ .editorial span{letter-spacing:1px;font-size:9px}
+ .heroCaption{font-size:13px}
+}
+@media(max-width:935px){
+ nav{gap:0}
+ nav a:hover:after{display:none}
+ .marque span{font-size:12px;letter-spacing:1.4px}
+ .mercedes span{font-size:15px;letter-spacing:0}
+ .hyundai span{letter-spacing:.5px}
+ .editorial{aspect-ratio:.86}
+ .editorial img:first-child{width:75%;height:72%}
+ .editorial img+img{width:64%;height:58%}
+ .editorial span{display:none}
+ .footerLinks{grid-template-columns:1fr 1fr;gap:24px 12px}
+ .journey p{max-width:48%}
+ .journey{background-size:100% auto;background-color:black;padding-block:55px}
+ .heroCaption{font-size:12px}
+ .hero .buttons{margin-top:17px}
+ .specLine{font-size:12px;gap:7px}
+ .specLine span+span{gap:7px}
+}
+@media(max-width:730px){
+ .hero:after{background:linear-gradient(0deg,#070707,transparent 11%)}
+ .heroInner{height:calc(339px + 59vw)}
+ .hero .buttons{margin-top:20px}
+ .heroCaption{font-size:13px;line-height:1.8}
+ .heroText:not(.slide0) .heroCaption{display:none}
+ .brandList{width:96%;height:80px}
+ .marque{flex-direction:column;gap:8px}
+ .marque span,.marque.mercedes span{font-size:clamp(8px,2.1vw,12px);letter-spacing:1px;line-height:12px}
+ .marque.mercedes span{letter-spacing:0;font-size:clamp(10px,2.6vw,14px)}
+ .marque img{height:27px;width:auto}
+ .marque img[src*="hyundai"]{width:37px;object-fit:cover}
+ .porsche span{margin-left:0}
+ .block{padding-block:32px 47px}
+ .story :is(h2,h1.pageHeading),.journey :is(h2,h1.pageHeading),.guide :is(h2,h1.pageHeading),.faq :is(h2,h1.pageHeading){margin:12px 0}
+ .about{gap:36px}
+ .compact,.steps,.faq,.compactGuide{padding-block:45px}
+ .story p,.journey p,.guideCopy p,.steps p{line-height:2;font-size:14px}
+ .editorial{aspect-ratio:1.12}
+ .editorial img:first-child{width:59%;height:88%}
+ .editorial img+img{width:49%;height:73%}
+ .editorial span{display:block;font-size:8px;max-width:39%;letter-spacing:.8px}
+ .journey{padding:42px 0 max(190px,56vw);background-size:cover,159% auto;background-position:left bottom;background-image:linear-gradient(to bottom,#020202 20%,transparent 66%),url('/assets/dubai.webp')}
+ .journey p{max-width:100%}
+ .guide,.steps>div,.faq{grid-template-columns:1fr;gap:26px}
+ .steps>div{margin-top:24px}
+ .steps h3{margin:10px 0 3px}
+ .faq{gap:19px}
+ summary{font-size:15px}
+ details p,.request label,.editLinks{font-size:13px}
+ .directLine{margin-top:17px;font-size:14px;gap:8px}
+ .directLine bdi{padding-right:8px}
+ .request{padding:20px 16px}
+ .request input,.request textarea{padding:11px 9px}
+ .request input{font-size:14px}
+ .footerLinks{padding:32px 0 17px}
+ .footerLinks>div:first-child,.footerLinks>div:last-child{grid-column:span 2}
+ .footerLinks p{max-width:none;margin-bottom:0}
+ .footerLinks a:not(.logo),.footerLinks p{font-size:13px}
+ .footerLinks h3{font-size:15px;margin-bottom:10px}
+ .footerBottom span:last-child{display:none}
+ .catalogCTA{flex-direction:column;gap:8px}
+ .catalogCTA,.catalogCTA .textLink{font-size:14px}
+ .comparison td,.comparison th{font-size:13px;padding:12px;min-width:126px}
+ .comparison tr th:first-child{min-width:76px}
+}
+@media(max-width:385px){
+ .heroCaption{font-size:11px}
+ .heroInner{height:calc(325px + 59vw)}
+ .hero .button{font-size:12px;padding:0 10px}
+ .directLine{font-size:12px}
+ .request label{font-size:12px}
+ .editorial span{font-size:7px}
+ .marque span{letter-spacing:.4px}
+ .specLine{font-size:11px}
+}
+@media(min-width:936px) and (max-width:1050px){
+ .heroArt{width:95%;right:auto}
+ .hero p{font-size:15px}
+ .hero .button{padding-inline:15px}
+}
+@media(min-width:1051px) and (max-width:1150px){
+ .heroArt{width:98%;right:auto}
+}
+@media(min-width:731px) and (max-width:935px){
+ nav{margin-right:0}
+ .heroInner{padding-bottom:4%}
+}
+@media(max-width:730px){
+ .journey{padding-bottom:max(210px,61vw)}
+}
