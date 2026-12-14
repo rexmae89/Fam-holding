@@ -259,6 +259,36 @@ function Detail({car,origin}){
    </div>
  </div>
 }
+function ShowroomFilm(){
+ const dialog=useRef(null)
+ const player=useRef(null)
+ const [failed,setFailed]=useState(false)
+ function open(){
+   const video=player.current
+   setFailed(false)
+   video.src=matchMedia('(orientation: portrait)').matches?'assets/fam-film-mobile.mp4':'assets/fam-film.mp4'
+   dialog.current.showModal()
+   video.play().catch(()=>{ /* Native controls remain available if playback requires another tap. */ })
+ }
+ function release(){
+   const video=player.current
+   video.pause()
+   video.removeAttribute('src')
+   video.load()
+ }
+ return <>
+   <button className="filmLaunch" aria-haspopup="dialog" onClick={open}>
+     <Play size={14} fill="currentColor" aria-hidden="true"/> تماشای تیزر
+   </button>
+   <dialog className="famFilm" ref={dialog} aria-label="تیزر فام هلدینگ" onClose={release}
+     onClick={e=>{if(e.target===e.currentTarget)dialog.current.close()}}>
+     <button aria-label="بستن تیزر" onClick={()=>dialog.current.close()}><X size={21}/></button>
+     <video dir="ltr" ref={player} playsInline controls preload="none" aria-label="معرفی فام هلدینگ اردبیل"
+       onError={()=>{if(player.current?.hasAttribute('src'))setFailed(true)}}/>
+     {failed&&<p role="alert">ویدیو بارگیری نشد. دوباره تلاش کنید.</p>}
+   </dialog>
+ </>
+}
 function About({compact=false}){
  const {instagram}=useContext(Store)
  const Heading=compact?'h2':'h1'
@@ -277,6 +307,7 @@ function About({compact=false}){
      <img loading="lazy" src="assets/portrait.webp" alt="پرترهٔ ویرایش‌شده در نمایشگاه فام هلدینگ"/>
      <img loading="lazy" src="assets/star.webp" alt="تصویر ویرایش‌شده مرسدس بنزهای نمایشگاه"/>
      <span dir="ltr">FAM HOLDING <i/> ARDABIL</span>
+     <ShowroomFilm/>
    </div>
  </section>
 }

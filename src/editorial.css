@@ -202,3 +202,11 @@ details a.textLink{font-size:14px;margin-top:12px}
 @media(max-width:730px){
  .journey{padding-bottom:max(210px,61vw)}
 }
+
+.filmLaunch{position:absolute;left:24.5%;bottom:6%;transform:translateX(-50%);display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 clamp(10px,1.3vw,20px);border:1px solid #e4c18588;border-radius:30px;color:#fff6e6;background:#090807cf;backdrop-filter:blur(10px);font-size:.875rem;white-space:nowrap;box-shadow:0 4px 16px #0005}
+.filmLaunch svg{color:var(--gold)}
+.filmLaunch:hover,.filmLaunch:focus-visible{background:#100e0b;border-color:var(--gold)}
+.famFilm{width:fit-content;overflow:hidden;color:white}
+.famFilm button{width:44px;height:44px;margin-right:auto;color:var(--gold)}
+.famFilm video{display:block;width:auto;height:auto;max-width:min(94vw,1440px);max-height:calc(94dvh - 48px);background:#000;border-radius:10px}
+.famFilm:has(p) video{display:none}
