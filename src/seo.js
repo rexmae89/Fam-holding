@@ -14,9 +14,9 @@ export function metadata(data,path,base=''){
  const key=car?'vehicle':Object.hasOwn(sections,path)?path:'missing'
  const label=car?(car.album?'گالری مرسدس بنز در اردبیل':car.brand+' '+car.model+' '+car.year+' در اردبیل') : sections[key][0]
  const title=label+(key==='home'||label.includes('فام هلدینگ')?'':' | فام هلدینگ')
- let description=car?car.album?car.description:'مشخصات '+car.english+' '+car.year+'، '+car.highlights.join('، ')+'؛ برای استعلام قیمت روز و هماهنگی بازدید با نمایشگاه فام هلدینگ اردبیل تماس بگیرید.':sections[key][1]
+ let description=car?car.album?car.description:'مشخصات '+car.english+' '+car.year+(car.highlights?.length?'، '+car.highlights.join('، '):'')+'؛ برای استعلام قیمت روز و هماهنگی بازدید با نمایشگاه فام هلدینگ اردبیل تماس بگیرید.':sections[key][1]
  if(key==='contact')description+=' '+data.address+'، '+data.phone
- const image='assets/'+(car?.images[0].edited||car?.images[0].src||({import:'dubai.webp',about:'star.webp',contact:'star.webp'}[key]||'c300.webp'))
+ const image='assets/'+(car?.images?.[0]?.edited||car?.images?.[0]?.src||({import:'dubai.webp',about:'star.webp',contact:'star.webp'}[key]||'c300.webp'))
  const url=base+(key==='home'?'':car?'vehicle-'+car.id+'.html':key+'.html')
  const noindex=['missing','saved'].includes(key)||(key==='sold'&&!data.vehicles.some(v=>v.status==='sold'))
  const dealer={'@type':'AutoDealer',name:'فام هلدینگ',alternateName:'FAM Holding',telephone:'+98'+data.phone.slice(1),sameAs:[data.instagram],address:{'@type':'PostalAddress',addressCountry:'IR',addressRegion:'اردبیل',addressLocality:'اردبیل',streetAddress:data.address},...(base&&{url:base,logo:base+'assets/fam.jpg',image:base+'assets/star.webp'})}

@@ -15,7 +15,8 @@ const publicURL=process.env.SITE_URL||(github?'https://'+owner.toLowerCase()+'.g
 const base=publicURL?new URL(publicURL.replace(/\/*$/,'/')).href:''
 if(base&&!/^https?:\/\/[^?#]+\/$/.test(base))throw Error('Invalid SITE_URL')
 const urls=[]
-for(const path of ['home','cars','about','import','consult','contact','saved','sold',...data.vehicles.map(c=>'cars/'+c.id)]){
+const pageList=['home','cars','about','import','consult','contact','saved','sold',...data.vehicles.map(c=>'cars/'+c.id)]
+for(const path of pageList){
  const {title,meta,schema,image,url,noindex}=metadata(data,path,base)
  const file=path==='home'?'index.html':path.replace('cars/','vehicle-')+'.html'
  const body=renderToStaticMarkup(React.createElement(App,{data,initialRoute:'#/'+(path==='home'?'':path)}))
@@ -28,4 +29,4 @@ for(const path of ['home','cars','about','import','consult','contact','saved','s
 }
 if(base)writeFileSync('dist/sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+urls.map(u=>'<url><loc>'+escape(u)+'</loc></url>').join('\n')+'\n</urlset>')
 writeFileSync('dist/robots.txt','User-agent: *\nAllow: /\n'+(base?'Sitemap: '+base+'sitemap.xml\n':''))
-console.log('16 static pages.',base?urls.length+' sitemap entries':'Set SITE_URL for sitemap and static canonical URLs.')
+console.log(pageList.length+' static pages.',base?urls.length+' sitemap entries':'Set SITE_URL for sitemap and static canonical URLs.')

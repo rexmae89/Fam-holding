@@ -113,8 +113,8 @@ export function FAQ(){
 }
 
 export function Compare({cars,number,name}){
- const specs=[...new Set(cars.flatMap(c=>Object.keys(c.specs)))]
- const rows=[['سال ساخت',c=>c.year&&number(c.year)],...specs.map(k=>[k,c=>c.specs[k]]),['وضعیت',c=>({inquiry:'نیاز به استعلام',available:'موجود',sold:'فروخته شد'})[c.status]]]
+ const specs=[...new Set(cars.flatMap(c=>Object.keys(c.specs||{})))]
+ const rows=[['سال ساخت',c=>c.year&&number(c.year)],...specs.map(k=>[k,c=>c.specs?.[k]]),['وضعیت',c=>({inquiry:'نیاز به استعلام',available:'موجود',sold:'فروخته شد'})[c.status]]]
  return <section className="comparison">
   <div className="compareHead"><Scale/><h3>مقایسه مشخصات</h3></div>
   <div className="tableWrap" tabIndex="0">

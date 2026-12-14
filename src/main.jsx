@@ -14,7 +14,7 @@ const Store = createContext()
 const management = 'به مدیریت آقای ذبیحی'
 const number = n => String(n).replace(/[0-9]/g, c=>'۰۱۲۳۴۵۶۷۸۹'[+c])
 const clean = v => number(v).replace(/[٠-٩]/g,c=>'۰۱۲۳۴۵۶۷۸۹'[c.charCodeAt(0)-1632]).toLowerCase().replace(/ي/g,'ی').replace(/ك/g,'ک').replace(/[\s‌-]/g,'')
-const displayDate = v => new Date(v).toLocaleDateString('fa-IR',{day:'numeric', month:'long',year:'numeric',timeZone:'UTC'})
+const displayDate = v => { const d = new Date(v); return Number.isNaN(d.getTime()) ? '' : d.toLocaleDateString('fa-IR',{day:'numeric', month:'long',year:'numeric',timeZone:'UTC'}) }
 const statuses = {inquiry:'استعلام موجودی', available:'موجود', sold:'فروخته شد'}
 const pages = {home:'خانه',cars:'خودروها',import:'واردات خودرو',sold:'فروخته‌شده‌ها',about:'درباره ما',contact:'تماس با ما'}
 const name = car => [car.brand,car.model].filter(Boolean).join(' ')
@@ -77,7 +77,7 @@ function Controls({index,count,change,playback}){
   </div>
 }
 function Hero({cars}){
-  const featured=cars.filter(car=>car.featured&&car.images[0]?.edited).slice(0,3)
+  const featured=cars.filter(car=>car.featured&&car.images?.[0]?.edited).slice(0,3)
   const slides=featured.length?featured.map(car=>[
     car.images[0].edited.replace(/\.webp$/,''),'FAM HOLDING','فام','هلدینگ',
     name(car),'مشخصات خودرو','cars/'+car.id,car
@@ -136,7 +136,7 @@ function Photo({image,alt}){
 function Cards({list,guide=false}){
  return <div className="cards">{list.map(car=><article key={car.id} onPointerMove={trackLight}>
    <Link className="carLink" href={'#/cars/'+car.id}>
-    <div className="cover"><Photo image={car.images[0]} alt={name(car)}/></div>
+    <div className="cover"><Photo image={car.images?.[0]} alt={name(car)}/></div>
     <div className="cardInfo"><div><h3>{name(car)}</h3>{car.year&&<small>{number(car.year)}</small>}</div>
     <div className="specLine">{car.highlights?.map(x=><span key={x}>{x}</span>)}</div>
     <div className="cardFoot"><span className={car.status}>{statuses[car.status]}</span><span>جزئیات خودرو <ChevronLeft size={17}/></span></div></div>
@@ -212,24 +212,25 @@ function Listing({page,query}){
 function Gallery({car}){
   const [i,change]=useState(0)
   const dialog=useRef(null)
-  const many=car.images.length>1
-  const artwork=car.images[i]?.renderOnly
+  const images=car.images||[]
+  const many=images.length>1
+  const artwork=images[i]?.renderOnly
   const alt=name(car)+(artwork?'، نمای بازسازی‌شده':'، کاور پست فام هلدینگ')
   return <div className="gallery">
-    <div className="cover"><Photo key={i} image={car.images[i]} alt={name(car)}/></div>
-    {car.images[i]?.edited&&<p className="editNote">این نما با هوش مصنوعی از روی تصویر مجموعه بازسازی شده است.</p>}
+    <div className="cover"><Photo key={i} image={images[i]} alt={name(car)}/></div>
+    {images[i]?.edited&&<p className="editNote">این نما با هوش مصنوعی از روی تصویر مجموعه بازسازی شده است.</p>}
     {!car.album&&<Save car={car}/>}
-    {!!car.images.length&&<button className="expand" onClick={()=>dialog.current.showModal()}><Maximize2 size={16}/>{artwork?'نمایش تصویر کامل':'مشاهده کاور اصلی'}</button>}
-    {many&&<div className="thumbs">{car.images.map((item,n)=><button key={n} aria-label={'تصویر '+(n+1)} className={'cover '+(i===n?'selected':'')} onClick={()=>change(n)}><Photo image={item} alt=""/></button>)}</div>}
+    {!!images.length&&<button className="expand" onClick={()=>dialog.current.showModal()}><Maximize2 size={16}/>{artwork?'نمایش تصویر کامل':'مشاهده کاور اصلی'}</button>}
+    {many&&<div className="thumbs">{images.map((item,n)=><button key={n} aria-label={'تصویر '+(n+1)} className={'cover '+(i===n?'selected':'')} onClick={()=>change(n)}><Photo image={item} alt=""/></button>)}</div>}
     <dialog aria-label={alt} ref={dialog} onClick={e=>{if(e.target===dialog.current)dialog.current.close()}} onKeyDown={e=>{
       if(!many)return
-      if(e.key==='ArrowLeft')change((i+1)%car.images.length)
-      if(e.key==='ArrowRight')change((i+car.images.length-1)%car.images.length)
+      if(e.key==='ArrowLeft')change((i+1)%images.length)
+      if(e.key==='ArrowRight')change((i+images.length-1)%images.length)
     }}>
       <div className="lightbox">
         <button className="close" aria-label="بستن" onClick={()=>dialog.current.close()}><X/></button>
-        {car.images[i]&&<img key={i} src={'assets/'+car.images[i].src} alt={alt}/>}
-        {many&&<Controls index={i} count={car.images.length} change={change}/>}
+        {images[i]&&<img key={i} src={'assets/'+images[i].src} alt={alt}/>}
+        {many&&<Controls index={i} count={images.length} change={change}/>}
         <p>{artwork?alt:<>کاور اصلی پست فام هلدینگ<br/>قیمت روی تصویر مربوط به زمان انتشار است.</>}</p>
       </div>
     </dialog>

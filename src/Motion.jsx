@@ -136,9 +136,9 @@ export function usePageMotion(route){
       frame=0
       const length=root.scrollHeight-innerHeight
       const heroHeight=hero?.offsetHeight
-      header.style.setProperty('--reading',length>0?Math.min(1,Math.max(0,scrollY/length)):0)
-      header.classList.toggle('scrolled',scrollY>20)
-      if(!hero||reduced.matches)return
+      header?.style.setProperty('--reading',length>0?Math.min(1,Math.max(0,scrollY/length)):0)
+      header?.classList.toggle('scrolled',scrollY>20)
+      if(!hero||!heroHeight||reduced.matches)return
       const progress=Math.min(1,Math.max(0,scrollY/heroHeight))
       if(progress===lastProgress)return
       lastProgress=progress
