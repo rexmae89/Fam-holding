@@ -7,3 +7,5 @@ dist/
 .DS_Store
 __pycache__/
 .render.mjs
+
+.session_secret
